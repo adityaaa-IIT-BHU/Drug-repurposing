@@ -45,3 +45,27 @@ Both methods consistently highlighted the same **4 key biomarkers**, reinforcing
 
 ## 📁 Repository Structure
 
+```
+notebooks/
+  train_transformer.ipynb   TabTransformer model for PDAC classification
+  train_lstm.ipynb          LSTM model (gene-dependency learning) + SHAP/LIME
+  train_mlp.ipynb           MLP baseline
+models/
+  tabular_transformer_pancreas.pt   Trained TabTransformer weights
+  tabular_lstm_pancreas.pt          Trained LSTM weights
+  tabular_mlp_pancreas.pt           Trained MLP weights
+README.md
+```
+
+## 🚀 Usage
+
+Open a training notebook in Jupyter or Colab and run all cells:
+
+- **`notebooks/train_lstm.ipynb`** — the primary model (LSTM + SHAP/LIME explainability).
+- **`notebooks/train_transformer.ipynb`** and **`notebooks/train_mlp.ipynb`** — comparison baselines.
+
+Each notebook trains on the GSE183795 expression data and saves weights to a `.pt` file
+(the pre-trained weights in `models/` are included for reference). A GPU runtime is recommended.
+
+> **Note:** notebooks save weights to the working directory by default — point the save/load
+> paths at `models/` if you want to regenerate them in place.
